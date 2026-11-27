@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b2b">
+<title>Instrumenta — Treino de Instrumentais Cirúrgicos</title>
+<style>
+:root{--bg:#f4f6f3;--paper:#fff;--ink:#173331;--muted:#657875;--line:#dce5df;--green:#1f6558;--mint:#e5f2ec;--gold:#d8a94e;--red:#a94444;--shadow:0 12px 35px #183a3010}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(120deg,#102b2b,#20584c);color:#fff;padding:28px max(20px,calc((100% - 1100px)/2)) 24px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#c5dfd3;font-weight:800}.tag{border:1px solid #ffffff40;border-radius:99px;padding:6px 11px;font-size:12px;color:#d6e8df}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.08;margin:20px 0 8px;letter-spacing:-.04em}header p{margin:0;color:#d3e3dc;max-width:650px}
+main{max-width:1100px;margin:26px auto;padding:0 18px 60px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.tab{border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 15px;border-radius:12px;font-weight:750;cursor:pointer}.tab.active{background:var(--green);color:#fff;border-color:var(--green)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:clamp(17px,3vw,27px);box-shadow:var(--shadow)}
+.intro{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin-bottom:18px}.intro h2{margin:0 0 4px;font-size:24px;letter-spacing:-.03em}.intro p{margin:0;color:var(--muted)}
+.pill{display:inline-flex;background:var(--mint);color:var(--green);border-radius:99px;padding:5px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+.gamegrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:22px;align-items:stretch}
+.visual{background:linear-gradient(145deg,#f5f8f5,#eaf1ec);border:1px solid var(--line);border-radius:16px;min-height:290px;display:flex;align-items:center;justify-content:center;padding:18px;position:relative;overflow:hidden}
+.visual svg{width:100%;max-width:520px;height:250px;filter:drop-shadow(0 8px 5px #29483a18)}
+.visual small{position:absolute;bottom:10px;left:14px;color:#80918b;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.question{display:flex;flex-direction:column;justify-content:center}.eyebrow{color:var(--muted);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.question h3{font-size:21px;margin:7px 0 15px;line-height:1.25}
+.options{display:grid;gap:9px}.option{border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;transition:.15s}.option:hover:not(:disabled){border-color:var(--green);background:#f5faf7;transform:translateY(-1px)}.option:disabled{cursor:default}.option.correct{background:#e6f4eb;border-color:#64a982;color:#205d3c}.option.wrong{background:#fff0ee;border-color:#d68a80;color:#963d35}
+.feedback{margin-top:14px;padding:13px 14px;border-radius:12px;background:#f2f5f2;color:var(--ink);display:none}.feedback.show{display:block}.feedback strong{display:block;margin-bottom:3px}.feedback.good{background:#e9f5ed}.feedback.bad{background:#fff0ee}
+.actions{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:18px}.btn{border:0;background:var(--green);color:#fff;border-radius:12px;padding:11px 17px;font-weight:800;cursor:pointer}.btn:disabled{opacity:.4;cursor:not-allowed}.btn.secondary{background:#edf2ee;color:var(--ink);border:1px solid var(--line)}.score{font-size:13px;color:var(--muted);font-weight:750}
+.progress{height:7px;background:#edf1ed;border-radius:20px;overflow:hidden;margin:0 0 18px}.progress span{display:block;height:100%;background:var(--gold);width:0;transition:width .2s}
+.studygrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:13px}.instrument{border:1px solid var(--line);border-radius:15px;padding:14px;background:#fff}.instrument .mini{height:110px;background:#f1f5f1;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:10px}.mini svg{width:95%;height:100px}.instrument h3{margin:0 0 3px;font-size:16px}.instrument p{margin:4px 0;color:var(--muted);font-size:13px}.instrument b{color:var(--ink)}.category{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--green);font-weight:850}
+.search{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;margin:0 0 15px;background:#fff}
+.instrument-photo{display:block;width:100%;height:100%;max-height:260px;object-fit:contain;background:#fff;border-radius:12px}.instrument-photo.compact{max-height:105px;border-radius:8px}.image-fallback{font-size:12px;color:#8a9691;padding:20px;text-align:center}.instrument-photo{display:block;width:100%;height:100%;max-height:260px;object-fit:contain;background:#fff;border-radius:12px}.instrument-photo.compact{max-height:105px;border-radius:8px}.image-fallback{font-size:12px;color:#8a9691;padding:20px;text-align:center}.photo-link{display:inline-block;margin-top:10px;padding:8px 11px;border-radius:10px;background:#e5f2ec;color:#1f6558;text-decoration:none;font-size:12px;font-weight:800}.photo-link:hover{background:#d7eae0;text-decoration:underline}.note{margin-top:18px;padding:13px 15px;border-left:3px solid var(--gold);background:#fbf7ec;border-radius:0 10px 10px 0;color:#63583e;font-size:13px}
+.hidden{display:none!important}
+@media(max-width:760px){.gamegrid{grid-template-columns:1fr}.visual{min-height:230px}.visual svg{height:205px}.intro{display:block}.pill{margin-top:10px}.actions{align-items:flex-end}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand">✳ Instrumenta</div><div class="tag">ESTUDO • CIRURGIA GERAL</div></div>
+<h1>Conheça os instrumentos.<br>Treine até reconhecer de primeira.</h1>
+<p>Um treino rápido de identificação, função e aplicação dos instrumentais cirúrgicos mais comuns em uma mesa de laparotomia.</p></header>
+<main>
+<nav class="tabs" aria-label="Navegação">
+<button class="tab active" data-view="name">Jogo 1 · Nome</button>
+<button class="tab" data-view="function">Jogo 2 · Função</button>
+<button class="tab" data-view="study">Atlas de estudo</button>
+</nav>
+<section id="game" class="panel">
+<div class="intro"><div><h2 id="gameTitle">Que instrumento é esse?</h2><p id="gameDesc">Observe a ilustração e selecione o nome correto.</p></div><span class="pill" id="round">QUESTÃO 1</span></div>
+<div class="progress"><span id="progress"></span></div>
+<div class="gamegrid">
+<div class="visual" id="visual"><small>ilustração esquemática</small></div>
+<div class="question"><div class="eyebrow" id="promptLabel">IDENTIFICAÇÃO</div><h3 id="prompt">Selecione o nome do instrumento:</h3><div class="options" id="options"></div><div class="feedback" id="feedback" aria-live="polite"></div></div>
+</div>
+<div class="actions"><span class="score" id="score">Acertos: 0 · Erros: 0</span><button class="btn" id="next" disabled>Próxima questão →</button></div>
+</section>
+<section id="study" class="panel hidden">
+<div class="intro"><div><h2>Atlas rápido de instrumentais</h2><p>Revise o nome, a função e onde costuma ser utilizado.</p></div><span class="pill" id="count"></span></div>
+<input class="search" id="search" placeholder="Buscar instrumento, função ou categoria..." aria-label="Buscar instrumento">
+<div class="studygrid" id="cards"></div>
+<div class="note">As aplicações podem variar conforme a técnica, a equipe e o procedimento. As fotografias são referências visuais externas. Alguns links podem deixar de funcionar ou mostrar variações do mesmo instrumento; confira o modelo e as características com o material da disciplina.</div>
+</section>
+<div class="note" id="generalNote">Dica de prova prática: descreva o instrumento pela categoria (preensão, hemostasia, corte, afastamento ou síntese), pela característica visual e pela finalidade. Sempre confirme o nome e o uso conforme o material da sua disciplina.</div>
+</main>
+<script>
+const instruments = [
+{id:"bisturi",name:"Cabo de bisturi nº 3",cat:"Diérese",shape:"scalpel",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Scalpel.jpg",fn:"Sustenta a lâmina para realizar incisões e cortes precisos.",where:"Incisão da pele e de outros tecidos, conforme a lâmina e a etapa do procedimento."},
+{id:"mayo",name:"Tesoura Mayo",cat:"Diérese",shape:"scissors",image:"https://stellmachermed.com/cdn/shop/files/SM01-1032-01.jpg?v=1753776142",fn:"Cortar tecidos mais resistentes e, em algumas versões, fios e materiais.",where:"Secção de tecidos mais espessos; a versão reta é frequentemente usada para fios e materiais, conforme a rotina."},
+{id:"metz",name:"Tesoura Metzenbaum",cat:"Diérese",shape:"scissorslong",image:"https://stellmachermed.com/cdn/shop/files/SM-09281-15-01.jpg?v=1753776759&width=1946",fn:"Dissecar e cortar tecidos delicados com maior precisão.",where:"Dissecção de tecidos moles e delicados, em planos superficiais ou profundos."},
+{id:"anatomica",name:"Pinça anatômica",cat:"Preensão",shape:"tweezer",image:"https://www.movora.co.uk/_uploads/fv.poweredbygravit-e.co.uk/Adson%20Debakey%20Forceps.jpg",fn:"Segurar e manipular tecidos delicados sem dentes na extremidade.",where:"Manipulação de tecidos e auxílio na apresentação de estruturas durante a dissecção e sutura."},
+{id:"dente",name:"Pinça dente de rato",cat:"Preensão",shape:"toothed",image:"https://www.movora.co.uk/_uploads/fv.poweredbygravit-e.co.uk/Adson%20Debakey%20Forceps.jpg",fn:"Apreender tecidos mais firmes com a ponta dentada, oferecendo maior fixação.",where:"Preensão de pele, aponeurose e tecidos resistentes, conforme a técnica."},
+{id:"kelly",name:"Pinça Kelly",cat:"Hemostasia",shape:"clamp",image:"https://i.ebayimg.com/images/g/rAQAAOSw1KNlriCs/s-l1200.jpg",fn:"Pinçar vasos ou pedículos para promover hemostasia temporária.",where:"Controle de sangramento em vasos de pequeno a médio calibre; pode ser reta ou curva."},
+{id:"crile",name:"Pinça Crile",cat:"Hemostasia",shape:"clamp2",image:"https://surgipro.com/product_images/uploaded_images/all-grasping-instruments.jpg",fn:"Ocluir vasos para controle temporário do sangramento; possui serrilhas ao longo da mandíbula.",where:"Hemostasia de vasos, geralmente de pequeno a médio calibre."},
+{id:"kocher",name:"Pinça Kocher",cat:"Hemostasia / Preensão",shape:"kocher",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Kocher.jpg",fn:"Apreender estruturas firmes com segurança; possui dente na ponta.",where:"Preensão de tecidos resistentes, como fáscia e aponeurose; não é indicada para tecidos delicados."},
+{id:"allis",name:"Pinça Allis",cat:"Preensão",shape:"allis",image:"https://static.semrush.com/contentshake/articles/ai-images/84b4c76a-74c9-47ea-995a-b9ecf5ed24a1/e59c254e-201b-423c-922f-debd626c5630",fn:"Prender tecidos por meio de múltiplos dentes na extremidade.",where:"Tração de tecidos que toleram preensão mais traumática, como fáscia e tecidos resistentes."},
+{id:"babcock",name:"Pinça Babcock",cat:"Preensão",shape:"babcock",image:"https://d15ihgh2blymmz.cloudfront.net/uploads/item_image/4571195654010/4571195654010_1.jpg",fn:"Apreender estruturas delicadas de forma menos traumática, com ponta fenestrada.",where:"Manipulação de alças intestinais, apêndice e outras estruturas tubulares delicadas."},
+{id:"foerster",name:"Pinça Foerster (Cheron)",cat:"Preensão / Antissepsia",shape:"foerster",image:"https://www.southpointesurgical.com/images/k-9_spay_pack.jpg",fn:"Segurar gazes ou compressas para antissepsia, limpeza e manipulação.",where:"Antissepsia do campo operatório e manipulação de compressas; também pode auxiliar em outras etapas."},
+{id:"porta",name:"Porta-agulhas Mayo-Hegar",cat:"Síntese",shape:"needle",image:"https://americanmedicals.com/Americanimages/DF18014%2C16%2C18%2C20%2C24%2C26%2C30-DF184%2C14%2C16%2C18%2C20%2C24%2C26%2C30-mayo-hegar-needle-holders.webp",fn:"Segurar e conduzir a agulha durante a sutura.",where:"Síntese de tecidos ao final de etapas cirúrgicas ou durante reparos."},
+{id:"farabeuf",name:"Afastador de Farabeuf",cat:"Afastamento",shape:"farabeuf",image:"https://image.slidesharecdn.com/qxcomleta-140911223018-phpapp02/75/Instrumental-por-tiempos-quirurgicos-38-2048.jpg",fn:"Afastar manualmente bordas da incisão e tecidos superficiais para melhorar a exposição.",where:"Afastamento de pele, tecido subcutâneo e planos superficiais; é um afastador dinâmico."},
+{id:"richardson",name:"Afastador de Richardson",cat:"Afastamento",shape:"richardson",image:"https://bzxuobvwdrvtfqhmvczv.supabase.co/storage/v1/object/public/images/28910",fn:"Afastar tecidos mais profundos e manter o campo operatório exposto.",where:"Afastamento de planos profundos, frequentemente em incisões abdominais."},
+{id:"lamina10",name:"Lâmina de bisturi nº 10",cat:"Diérese",shape:"scalpel",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Scalpel.jpg",fn:"Realizar incisões maiores e curvas, especialmente na pele.",where:"Incisão cutânea em procedimentos cirúrgicos; é acoplada a cabo compatível."},
+{id:"lamina11",name:"Lâmina de bisturi nº 11",cat:"Diérese",shape:"scalpel",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Scalpel.jpg",fn:"Realizar incisões pequenas e puntiformes com ponta aguda.",where:"Incisões de punção e abertura de pequenas estruturas, conforme a técnica."},
+{id:"lamina15",name:"Lâmina de bisturi nº 15",cat:"Diérese",shape:"scalpel",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Scalpel.jpg",fn:"Realizar incisões curtas e delicadas com maior precisão.",where:"Incisões pequenas e precisas, especialmente em pele e tecidos superficiais."},
+{id:"adson",name:"Pinça Adson",cat:"Preensão",shape:"tweezer",image:"https://www.movora.co.uk/_uploads/fv.poweredbygravit-e.co.uk/Adson%20Debakey%20Forceps.jpg",fn:"Manipular tecidos com precisão; pode ter ponta lisa ou denteada.",where:"Preensão delicada, especialmente em aproximação e sutura da pele."},
+{id:"debakey",name:"Pinça DeBakey",cat:"Preensão",shape:"tweezer",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Debakey_forceps.jpg",fn:"Manipular tecidos delicados de modo atraumático, com serrilhas longitudinais finas.",where:"Dissecção e manipulação de vasos, intestino e outros tecidos frágeis."},
+{id:"mosquito",name:"Pinça Halsted-Mosquito",cat:"Hemostasia",shape:"clamp",image:"https://i.ebayimg.com/images/g/rAQAAOSw1KNlriCs/s-l1200.jpg",fn:"Pinçar vasos muito pequenos com delicadeza.",where:"Hemostasia de pequenos vasos e sangramentos delicados; disponível reta ou curva."},
+{id:"pean",name:"Pinça Rochester-Pean",cat:"Hemostasia",shape:"clamp2",image:"https://surgipro.com/product_images/uploaded_images/all-grasping-instruments.jpg",fn:"Ocluir vasos e pedículos de maior calibre antes da ligadura.",where:"Hemostasia de estruturas vasculares mais calibrosas e pedículos."},
+{id:"mixter",name:"Pinça Mixter (ângulo reto)",cat:"Hemostasia / Dissecção",shape:"clamp",image:"https://surgipro.com/product_images/uploaded_images/all-grasping-instruments.jpg",fn:"Passar fios ou ligaduras ao redor de vasos e estruturas profundas; também auxilia na dissecção.",where:"Dissecção e passagem de ligaduras em estruturas profundas."},
+{id:"backhaus",name:"Pinça Backhaus (campo)",cat:"Auxiliares",shape:"clamp",image:"https://i.ebayimg.com/images/g/5TIAAOSwyZlnmJel/s-l1200.png",fn:"Fixar os campos cirúrgicos entre si ou à região delimitada, conforme a técnica.",where:"Fixação dos campos estéreis ao redor do sítio operatório."},
+{id:"deaver",name:"Afastador de Deaver",cat:"Afastamento",shape:"richardson",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Deaver_retractor.jpg",fn:"Afastar órgãos e tecidos profundos com sua lâmina longa e curva.",where:"Exposição de estruturas profundas em cirurgias abdominais e torácicas."},
+{id:"balfour",name:"Afastador de Balfour",cat:"Afastamento",shape:"richardson",image:"https://orthopedicretractors.com/wp-content/uploads/2023/01/OS_G13-344.png",fn:"Manter a parede abdominal afastada por mecanismo autoestático ajustável.",where:"Exposição do campo em laparotomias; é um afastador autoestático."},
+{id:"senn",name:"Afastador Senn-Miller",cat:"Afastamento",shape:"farabeuf",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Surgical_retractor.jpg",fn:"Afastar pele e tecidos superficiais com extremidades delicadas.",where:"Afastamento superficial em incisões menores."},
+{id:"yankauer",name:"Cânula de aspiração Yankauer",cat:"Aspiração",shape:"scalpel",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Yankauer_suction_tube.jpg",fn:"Aspirar sangue e líquidos do campo operatório por sucção.",where:"Aspiração de líquidos em áreas amplas do campo cirúrgico."},
+{id:"gosset",name:"Afastador de Gosset",cat:"Afastamento",shape:"richardson",image:"https://orthopedicretractors.com/wp-content/uploads/2023/01/OS_G13-344.png",fn:"Manter a incisão abdominal aberta por sistema autoestático.",where:"Exposição do campo operatório em laparotomias."}
+];
+let mode="name",deck=[],index=0,correct=0,wrong=0,answered=false,current=null;
+const $=s=>document.querySelector(s);
+function svgFor(item){
+const steel='fill="#dce4e1" stroke="#526c66" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+const dark='fill="#aebdb7" stroke="#526c66" stroke-width="3" stroke-linecap="round"';
+let art="";
+switch(item.shape){
+case"scalpel":art=`<path ${steel} d="M95 140 L370 112 L391 130 L112 159 Z"/><path ${dark} d="M360 113 L425 43 Q439 28 449 40 L414 125 L391 130 Z"/><path fill="#8b9d96" stroke="#526c66" stroke-width="3" d="M95 140 L112 159 L85 168 L72 154 Z"/>`;break;
+case"scissors":case"scissorslong":art=`<g ${steel}><circle cx="145" cy="174" r="31"/><circle cx="145" cy="174" r="12" fill="#f4f7f5"/><circle cx="220" cy="174" r="31"/><circle cx="220" cy="174" r="12" fill="#f4f7f5"/><path d="M166 151 L385 55 Q401 48 405 60 L245 184 L190 196 Z"/><path d="M198 153 L382 240 Q400 248 407 236 L239 165 L176 146 Z"/></g>`; if(item.shape==="scissorslong")art=art.replaceAll('385','420').replaceAll('407','440');break;
+case"tweezer":case"toothed":art=`<path ${steel} d="M125 48 Q210 145 390 224 L404 239 Q230 180 112 62 Z"/><path ${steel} d="M125 48 Q210 145 390 224 L400 206 Q220 126 139 38 Z"/>`; if(item.shape==="toothed")art+=`<path d="M388 211 l14 9 -5 13 -12 -9" fill="#dce4e1" stroke="#526c66" stroke-width="3"/>`;break;
+case"clamp":case"clamp2":case"kocher":case"allis":case"babcock":case"foerster":case"needle":
+art=`<g ${steel}><circle cx="130" cy="190" r="31"/><circle cx="130" cy="190" r="12" fill="#f4f7f5"/><circle cx="210" cy="190" r="31"/><circle cx="210" cy="190" r="12" fill="#f4f7f5"/><path d="M151 170 L385 68 L407 77 L228 202 L190 208 Z"/><path d="M190 170 L385 232 L407 220 L228 180 L151 210 Z"/></g><path d="M205 179 L240 187" stroke="#526c66" stroke-width="7"/>`;
+if(item.shape==="kocher")art+=`<path d="M386 66 l24 -4 -11 20 M386 232 l24 4 -11 -20" fill="none" stroke="#526c66" stroke-width="5"/>`;
+if(item.shape==="allis")art+=`<path d="M380 65 l24 -6 -4 22 -23 -3 M380 228 l24 6 -4 -22 -23 3" fill="#c7d4ce" stroke="#526c66" stroke-width="3"/>`;
+if(item.shape==="babcock")art+=`<path d="M388 58 Q450 45 431 93 Q410 115 391 91 M388 242 Q450 255 431 207 Q410 185 391 209" fill="none" stroke="#526c66" stroke-width="9"/>`;
+if(item.shape==="foerster")art+=`<ellipse cx="420" cy="78" rx="30" ry="42" fill="none" stroke="#526c66" stroke-width="8"/><ellipse cx="420" cy="222" rx="30" ry="42" fill="none" stroke="#526c66" stroke-width="8"/>`;
+if(item.shape==="needle")art+=`<path d="M390 65 Q465 120 420 170" fill="none" stroke="#526c66" stroke-width="8"/>`;
+if(item.shape==="clamp2")art+=`<path d="M350 88 l18 9 M340 94 l18 9 M330 100 l18 9 M350 220 l18 -9 M340 214 l18 -9 M330 208 l18 -9" stroke="#526c66" stroke-width="3"/>`;
+break;
+case"farabeuf":art=`<path ${steel} d="M135 55 L175 55 L175 185 L350 185 L350 220 L135 220 Z"/><path ${dark} d="M350 185 L420 185 L420 220 L350 220 Z"/>`;break;
+case"richardson":art=`<path ${steel} d="M120 48 L160 48 L160 184 L330 184 L330 218 L160 218 L160 245 L120 245 Z"/><path ${dark} d="M330 184 L430 184 L430 218 L330 218 Z"/>`;break;
+}
+return `<svg viewBox="0 0 500 280" role="img" aria-label="Ilustração esquemática de ${item.name}"><defs><linearGradient id="metal" x1="0" x2="1"><stop stop-color="#f7faf8"/><stop offset="1" stop-color="#aebdb7"/></linearGradient></defs>${art}</svg>`;
+}
+
+function instrumentVisual(item, compact=false){
+  if(!item.image) return svgFor(item);
+  const cls = compact ? "instrument-photo compact" : "instrument-photo";
+  return `<img class="${cls}" src="${item.image}" alt="${item.name}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.style.display='none';this.insertAdjacentHTML('afterend','<span class=image-fallback>Imagem indisponível</span>')">`;
+}
+
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function startGame(){deck=shuffle(instruments);index=0;correct=0;wrong=0;showQuestion()}
+function showQuestion(){
+if(index>=deck.length){$("#visual").innerHTML='<div style="text-align:center"><div style="font-size:48px">🏁</div><h3>Treino concluído!</h3><p>Você acertou '+correct+' de '+deck.length+' questões.</p></div><small>FIM DO TREINO</small>';$("#options").innerHTML="";$("#prompt").textContent="Quer tentar novamente e melhorar sua pontuação?";$("#feedback").className="feedback";$("#next").textContent="Recomeçar ↻";$("#next").disabled=false;$("#round").textContent="FINALIZADO";$("#progress").style.width="100%";return}
+current=deck[index];answered=false;$("#round").textContent=`QUESTÃO ${index+1} / ${deck.length}`;$("#progress").style.width=(index/deck.length*100)+"%";$("#score").textContent=`Acertos: ${correct} · Erros: ${wrong}`;$("#visual").innerHTML=instrumentVisual(current)+'<small>fotografia de referência</small>';$("#feedback").className="feedback";$("#feedback").innerHTML="";$("#next").disabled=true;$("#next").textContent="Próxima questão →";
+$("#promptLabel").textContent=mode==="name"?"IDENTIFICAÇÃO":"APLICAÇÃO";$("#prompt").textContent=mode==="name"?"Selecione o nome correto deste instrumento:":"Qual é a principal função deste instrumento?";
+let distractors=shuffle(instruments.filter(x=>x.id!==current.id)).slice(0,3);
+let opts=shuffle([current,...distractors]);
+$("#options").innerHTML=opts.map(o=>`<button class="option" data-id="${o.id}">${mode==="name"?o.name:o.fn}</button>`).join("");
+document.querySelectorAll(".option").forEach(b=>b.addEventListener("click",()=>answer(b)));
+}
+function answer(btn){if(answered)return;answered=true;let ok=btn.dataset.id===current.id;if(ok)correct++;else wrong++;document.querySelectorAll(".option").forEach(b=>{b.disabled=true;if(b.dataset.id===current.id)b.classList.add("correct");else if(b===btn)b.classList.add("wrong")});let f=$("#feedback");f.className="feedback show "+(ok?"good":"bad");f.innerHTML=`<strong>${ok?"✓ Muito bem!":"✕ Quase!"} ${current.name}</strong>${current.fn}<br><b>Onde se usa:</b> ${current.where}`;$("#score").textContent=`Acertos: ${correct} · Erros: ${wrong}`;$("#next").disabled=false}
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===t));let v=t.dataset.view;$("#game").classList.toggle("hidden",v==="study");$("#study").classList.toggle("hidden",v!=="study");$("#generalNote").classList.toggle("hidden",v==="study");if(v!=="study"){mode=v;$("#gameTitle").textContent=v==="name"?"Que instrumento é esse?":"Para que serve esse instrumento?";$("#gameDesc").textContent=v==="name"?"Observe a ilustração e selecione o nome correto.":"Observe a ilustração e escolha a função correta.";startGame()}}));
+$("#next").addEventListener("click",()=>{if(index>=deck.length){startGame();return}index++;showQuestion()});
+function renderCards(q=""){let filtered=instruments.filter(x=>(x.name+" "+x.fn+" "+x.where+" "+x.cat).toLowerCase().includes(q.toLowerCase()));$("#count").textContent=filtered.length+" INSTRUMENTOS";$("#cards").innerHTML=filtered.map(x=>`<article class="instrument"><div class="mini">${instrumentVisual(x,true)}</div><div class="category">${x.cat}</div><h3>${x.name}</h3><p><b>Função:</b> ${x.fn}</p><p><b>Onde se usa:</b> ${x.where}</p></article>`).join("")||"<p>Nenhum instrumento encontrado.</p>"}
+$("#search").addEventListener("input",e=>renderCards(e.target.value));
+renderCards();startGame();
+</script>
+</body>
+</html>
